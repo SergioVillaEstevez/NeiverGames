@@ -1,183 +1,120 @@
 <section class="hero" id="inicio">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="hero__grid" aria-hidden="true"></div>
-  <p class="hero__watermark" aria-hidden="true">NUCK</p>
-
+  <div class="hero__table" aria-hidden="true"></div>
   <div class="wrap hero__layout">
     <div class="hero__copy reveal">
       <p class="kicker">Estudio de videojuegos</p>
-      <h1>NeiverGames</h1>
+      <h1>Neiver<br>Games</h1>
       <p class="hero__lead">
-        Creamos videojuegos. El primer título en el que trabajamos es
-        <em>Nuck-Online</em>.
+        Uno de los primeros proyectos es
+        <strong>Nuck-Online</strong>: multiplica tus dados y rompe los del rival.
       </p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#nuck-online">Ver Nuck-Online</a>
-        <a class="btn btn--ghost" href="#estudio">Conocer el estudio</a>
+        <a class="btn btn--play" [href]="playUrl" target="_blank" rel="noopener noreferrer">Jugar a Nuck-Online</a>
+        <a class="btn btn--ghost" href="#proyectos">Ver el proyecto</a>
       </div>
     </div>
 
-    <aside class="hero__feature reveal reveal--delay" aria-label="Juego destacado">
-      <p class="kicker">Primer título</p>
-      <div class="cover-frame cover-frame--hero">
-        <div class="cover-frame__slot">
-          <span class="cover-frame__label">Portada</span>
-          <strong>Nuck-Online</strong>
-          <span>Arte oficial próximamente</span>
-        </div>
-      </div>
-      <div class="hero__feature-meta">
-        <h2>Nuck-Online</h2>
-        <p>Ficha, capturas y enlaces se publicarán aquí.</p>
-      </div>
-    </aside>
+    <figure class="phone reveal reveal--delay">
+      <img
+        src="nuck/home.webp"
+        width="390"
+        height="844"
+        alt="Pantalla de inicio de Nuck-Online, con los modos Clasificatorio, Partida local y Online"
+      >
+    </figure>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Tira</span><span>Coloca</span><span>Multiplica</span><span>Rompe</span>
+    <span>Tira</span><span>Coloca</span><span>Multiplica</span><span>Rompe</span>
+  </div>
+</div>
 
 <section class="section" id="estudio">
-  <div class="wrap">
+  <div class="wrap studio">
     <header class="section__head reveal">
       <p class="kicker">El estudio</p>
-      <h2>Un estudio, un primer juego</h2>
+      <h2>Proyectos que se pueden jugar</h2>
       <p class="section__intro">
-        NeiverGames es un estudio de desarrollo de videojuegos. Esta web reúne
-        la identidad del estudio y el espacio reservado para Nuck-Online, listo
-        para incorporar materiales reales cuando estén disponibles.
+        NeiverGames desarrolla videojuegos. Esta web presenta los proyectos del estudio.
+        Nuck-Online es uno de los primeros, y ya está abierto en el navegador.
       </p>
     </header>
 
-    <div class="studio-grid">
-      <article class="panel reveal">
-        <p class="panel__index">01</p>
-        <h3>Oficio</h3>
-        <p>Desarrollo de videojuegos, con una presencia pública clara y cuidada.</p>
+    <div class="studio-cards">
+      <article class="chip chip--gold reveal">
+        <p class="chip__label">Estudio</p>
+        <h3>NeiverGames</h3>
+        <p>Desarrollo de videojuegos, con Nuck-Online como proyecto jugable.</p>
       </article>
-      <article class="panel reveal reveal--delay">
-        <p class="panel__index">02</p>
-        <h3>Primer título</h3>
-        <p>Nuck-Online es el juego destacado. El resto de la ficha está pendiente de publicación.</p>
-      </article>
-      <article class="panel reveal reveal--delay-2">
-        <p class="panel__index">03</p>
-        <h3>Próximamente</h3>
-        <p>Textos, imágenes y enlaces oficiales se añadirán en los huecos ya preparados.</p>
+      <article class="chip chip--felt reveal reveal--delay">
+        <p class="chip__label">Proyecto</p>
+        <h3>Nuck-Online</h3>
+        <p>Duelo de dados 3×3, en local contra la IA o online contra otra persona.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section--game" id="nuck-online">
+<section class="section section--projects" id="proyectos">
   <div class="wrap">
     <header class="section__head reveal">
-      <p class="kicker">Juego destacado</p>
-      <div class="game-title-row">
-        <h2>Nuck-Online</h2>
-        <span class="badge">Próximamente</span>
-      </div>
+      <p class="kicker">Proyectos</p>
+      <h2>Nuck-Online</h2>
       <p class="section__intro">
-        Aún no hay descripción, capturas, plataformas ni enlaces de tienda
-        publicados. El diseño deja cada dato en un hueco visible para sustituirlo
-        más adelante.
+        Un duelo de dados en el navegador. Las capturas son del juego real.
       </p>
     </header>
 
-    <div class="game-layout">
-      <div class="cover-frame cover-frame--game reveal">
-        <div class="cover-frame__slot">
-          <span class="cover-frame__label">Portada oficial</span>
-          <strong>Nuck-Online</strong>
-          <span>Espacio reservado para el arte del juego</span>
+    @for (project of projects; track project.id) {
+      <article class="project reveal" [id]="project.id">
+        <div class="project__intro">
+          <div class="project__brand">
+            <img class="project__icon" src="nuck/logo.svg" width="72" height="72" alt="">
+            <div>
+              <p class="kicker">{{ project.kind }}</p>
+              <h3>{{ project.title }}</h3>
+            </div>
+          </div>
+          <p class="project__summary">{{ project.summary }}</p>
+          <a class="btn btn--play" [href]="project.playUrl" target="_blank" rel="noopener noreferrer">Jugar</a>
         </div>
-      </div>
 
-      <div class="game-details reveal reveal--delay">
-        <dl class="spec-list">
-          <div>
-            <dt>Género</dt>
-            <dd>Próximamente</dd>
-          </div>
-          <div>
-            <dt>Plataformas</dt>
-            <dd>Próximamente</dd>
-          </div>
-          <div>
-            <dt>Lanzamiento</dt>
-            <dd>Próximamente</dd>
-          </div>
-          <div>
-            <dt>Estado</dt>
-            <dd>Próximamente</dd>
-          </div>
-        </dl>
-
-        <div class="slot">
-          <p class="slot__label">Descripción</p>
-          <p>La sinopsis de Nuck-Online se publicará en este espacio.</p>
+        <div class="shots">
+          <figure>
+            <img src="nuck/match.webp" width="390" height="816" alt="Partida clásica de Nuck-Online: tablero del rival arriba, dados en juego y tablero propio abajo">
+            <figcaption>Partida clásica</figcaption>
+          </figure>
+          <figure>
+            <img src="nuck/local.webp" width="390" height="844" alt="Menú de partida local de Nuck-Online con los modos Clásica, Con efectos y Aleatoria">
+            <figcaption>Partida local</figcaption>
+          </figure>
+          <figure>
+            <img src="nuck/howto.webp" width="390" height="844" alt="Tutorial Cómo se juega de Nuck-Online">
+            <figcaption>Cómo se juega</figcaption>
+          </figure>
         </div>
-      </div>
-    </div>
 
-    <div class="gallery reveal">
-      <div class="gallery__head">
-        <h3>Capturas</h3>
-        <p>Tres huecos listos para imágenes reales del juego.</p>
-      </div>
-      <div class="gallery__grid">
-        <figure class="shot-slot">
-          <span>Captura 01</span>
-          <figcaption>Próximamente</figcaption>
-        </figure>
-        <figure class="shot-slot">
-          <span>Captura 02</span>
-          <figcaption>Próximamente</figcaption>
-        </figure>
-        <figure class="shot-slot">
-          <span>Captura 03</span>
-          <figcaption>Próximamente</figcaption>
-        </figure>
-      </div>
-    </div>
+        <div class="rules">
+          @for (rule of rules; track rule.title) {
+            <article class="rule">
+              <h4>{{ rule.title }}</h4>
+              <p>{{ rule.text }}</p>
+            </article>
+          }
+        </div>
 
-    <div class="store-row reveal">
-      <div>
-        <h3>Dónde jugar</h3>
-        <p>Los enlaces oficiales de tienda aparecerán aquí cuando existan.</p>
-      </div>
-      <div class="store-slots">
-        <span class="store-slot">Tienda · próximamente</span>
-        <span class="store-slot">Tienda · próximamente</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="contacto">
-  <div class="wrap contact">
-    <header class="section__head reveal">
-      <p class="kicker">Contacto y enlaces</p>
-      <h2>Canales oficiales</h2>
-      <p class="section__intro">
-        Todavía no hay correo, redes ni datos de prensa publicados. Estos huecos
-        quedan preparados para cuando el estudio los facilite.
-      </p>
-    </header>
-
-    <div class="contact-grid">
-      <article class="panel reveal">
-        <p class="panel__index">Correo</p>
-        <h3>Próximamente</h3>
-        <p>Dirección de contacto del estudio.</p>
+        <div class="modes">
+          @for (mode of modes; track mode.title) {
+            <article class="mode">
+              <h4>{{ mode.title }}</h4>
+              <p>{{ mode.text }}</p>
+            </article>
+          }
+        </div>
       </article>
-      <article class="panel reveal reveal--delay">
-        <p class="panel__index">Redes</p>
-        <h3>Próximamente</h3>
-        <p>Perfiles oficiales de NeiverGames y Nuck-Online.</p>
-      </article>
-      <article class="panel reveal reveal--delay-2">
-        <p class="panel__index">Prensa</p>
-        <h3>Próximamente</h3>
-        <p>Material y contacto para medios.</p>
-      </article>
-    </div>
+    }
   </div>
 </section>

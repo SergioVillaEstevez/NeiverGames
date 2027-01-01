@@ -1,8 +1,8 @@
 # NeiverGames
 
-Web del estudio de videojuegos **NeiverGames**. El primer título destacado es **Nuck-Online**.
+Web del estudio de videojuegos **NeiverGames**. El proyecto destacado es **Nuck-Online**, un duelo de dados 3×3 que se puede jugar en [https://nuck-online.netlify.app/](https://nuck-online.netlify.app/).
 
-La interfaz está en español. Donde aún no hay materiales oficiales (portada, sinopsis, capturas, plataformas, fecha de lanzamiento, tiendas o contacto), la página muestra huecos de diseño marcados como *próximamente*.
+La interfaz está en español. La lista de proyectos está preparada para añadir más títulos cuando existan. No hay correo ni redes publicados.
 
 ## Desarrollo
 

@@ -1,7 +1,7 @@
 <header class="site-header" [class.is-scrolled]="scrolled()" [class.is-open]="menuOpen()">
   <div class="site-header__bar">
     <a class="brand" href="#inicio" (click)="closeMenu()" aria-label="NeiverGames, inicio">
-      <span class="brand__mark" aria-hidden="true">NG</span>
+      <img class="brand__mark" src="favicon.svg" width="36" height="36" alt="">
       <span class="brand__name">NeiverGames</span>
     </a>
 
@@ -22,8 +22,8 @@
     <nav id="navegacion-principal" class="nav" [class.is-open]="menuOpen()" aria-label="Principal">
       <a href="#inicio" (click)="closeMenu()">Inicio</a>
       <a href="#estudio" (click)="closeMenu()">Estudio</a>
-      <a href="#nuck-online" (click)="closeMenu()">Nuck-Online</a>
-      <a class="nav__cta" href="#contacto" (click)="closeMenu()">Contacto</a>
+      <a href="#proyectos" (click)="closeMenu()">Proyectos</a>
+      <a class="nav__cta" href="https://nuck-online.netlify.app/" target="_blank" rel="noopener noreferrer" (click)="closeMenu()">Jugar</a>
     </nav>
   </div>
 </header>
