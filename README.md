@@ -1,59 +1,28 @@
 # NeiverGames
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+Web del estudio de videojuegos **NeiverGames**. Los proyectos se presentan en su propia sección. El título jugable actual es **Nuck-Online**, un duelo de dados 3×3 en [https://nuck-online.netlify.app/](https://nuck-online.netlify.app/).
 
-## Development server
+La interfaz está en español. La lista de proyectos está preparada para añadir más títulos cuando existan. No hay correo ni redes publicados.
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Desarrollo
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre `http://localhost:4200/`.
+
+## Compilación
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+Los artefactos se generan en `dist/`.
 
-To build the project run:
+## Pruebas
 
 ```bash
-ng build
+npm test
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

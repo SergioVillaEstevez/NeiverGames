@@ -1,0 +1,29 @@
+<header class="site-header" [class.is-scrolled]="scrolled()" [class.is-open]="menuOpen()">
+  <div class="site-header__bar">
+    <a class="brand" href="#inicio" (click)="closeMenu()" aria-label="NeiverGames, inicio">
+      <img class="brand__mark" src="favicon.svg" width="36" height="36" alt="">
+      <span class="brand__name">NeiverGames</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="navegacion-principal"
+      (click)="toggleMenu()"
+    >
+      <span class="menu-toggle__label">{{ menuOpen() ? 'Cerrar' : 'Menú' }}</span>
+      <span class="menu-toggle__icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <nav id="navegacion-principal" class="nav" [class.is-open]="menuOpen()" aria-label="Principal">
+      <a href="#inicio" (click)="closeMenu()">Inicio</a>
+      <a href="#estudio" (click)="closeMenu()">Estudio</a>
+      <a href="#proyectos" (click)="closeMenu()">Proyectos</a>
+      <a class="nav__cta" href="#proyectos" (click)="closeMenu()">Juegos</a>
+    </nav>
+  </div>
+</header>

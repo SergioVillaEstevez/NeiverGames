@@ -1,0 +1,122 @@
+<section class="hero" id="inicio">
+  <div class="wrap hero__layout">
+    <div class="hero__copy reveal">
+      <p class="kicker">Estudio de videojuegos</p>
+      <h1>Neiver<br>Games</h1>
+      <p class="hero__lead">
+        Hacemos videojuegos para jugar. Esta web presenta el estudio y sus proyectos.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--play" href="#proyectos">Ver proyectos</a>
+        <a class="btn btn--ghost" href="#estudio">El estudio</a>
+      </div>
+    </div>
+
+    <figure class="studio-screen reveal reveal--delay" aria-hidden="true">
+      <div class="studio-screen__bezel">
+        <div class="studio-screen__mark">
+          <span class="studio-screen__ng">NG</span>
+          <span class="studio-screen__play"></span>
+        </div>
+        <p class="studio-screen__name">NeiverGames</p>
+        <p class="studio-screen__tag">Estudio de videojuegos</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Estudio</span><span>Videojuegos</span><span>NeiverGames</span><span>Proyectos</span>
+    <span>Estudio</span><span>Videojuegos</span><span>NeiverGames</span><span>Proyectos</span>
+  </div>
+</div>
+
+<section class="section" id="estudio">
+  <div class="wrap studio">
+    <header class="section__head reveal">
+      <p class="kicker">El estudio</p>
+      <h2>Videojuegos, hechos para jugarse</h2>
+      <p class="section__intro">
+        NeiverGames es un estudio de videojuegos. Aquí se reúnen sus proyectos,
+        cada uno con su propia identidad.
+      </p>
+    </header>
+
+    <div class="studio-cards">
+      <article class="chip chip--gold reveal">
+        <p class="chip__label">Estudio</p>
+        <h3>NeiverGames</h3>
+        <p>Un estudio dedicado a hacer videojuegos y a presentarlos en esta web.</p>
+      </article>
+      <article class="chip chip--cyan reveal reveal--delay">
+        <p class="chip__label">Proyectos</p>
+        <h3>Cada juego, el suyo</h3>
+        <p>Los títulos aparecen abajo con sus capturas, su descripción y su enlace para jugar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--projects" id="proyectos">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">Proyectos</p>
+      <h2>Juegos del estudio</h2>
+      <p class="section__intro">
+        Un proyecto jugable, con capturas reales. La lista está pensada para sumar más títulos cuando existan.
+      </p>
+    </header>
+
+    <div class="projects">
+      @for (project of projects; track project.id) {
+        <article class="project reveal" [id]="project.id">
+          <div class="project__intro">
+            <div class="project__brand">
+              <img class="project__icon" src="nuck/logo.svg" width="72" height="72" alt="">
+              <div>
+                <p class="kicker">{{ project.kind }}</p>
+                <h3>{{ project.title }}</h3>
+              </div>
+            </div>
+            <p class="project__summary">{{ project.summary }}</p>
+            <a class="btn btn--play" [href]="project.playUrl" target="_blank" rel="noopener noreferrer">Jugar</a>
+          </div>
+
+          <div class="shots">
+            <figure>
+              <img src="nuck/home.webp" width="390" height="844" alt="Pantalla de inicio de Nuck-Online, con los modos Clasificatorio, Partida local y Online">
+              <figcaption>Inicio</figcaption>
+            </figure>
+            <figure>
+              <img src="nuck/match.webp" width="390" height="816" alt="Partida clásica de Nuck-Online: tablero del rival arriba, dados en juego y tablero propio abajo">
+              <figcaption>Partida clásica</figcaption>
+            </figure>
+            <figure>
+              <img src="nuck/local.webp" width="390" height="844" alt="Menú de partida local de Nuck-Online con los modos Clásica, Con efectos y Aleatoria">
+              <figcaption>Partida local</figcaption>
+            </figure>
+          </div>
+
+          <div class="rules">
+            @for (rule of rules; track rule.title) {
+              <article class="rule">
+                <h4>{{ rule.title }}</h4>
+                <p>{{ rule.text }}</p>
+              </article>
+            }
+          </div>
+
+          <div class="modes">
+            @for (mode of modes; track mode.title) {
+              <article class="mode">
+                <h4>{{ mode.title }}</h4>
+                <p>{{ mode.text }}</p>
+              </article>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
