@@ -14,8 +14,6 @@ export interface Project {
   styleUrl: './home.css',
 })
 export class Home {
-  protected readonly playUrl = 'https://nuck-online.netlify.app/';
-
   protected readonly projects: Project[] = [
     {
       id: 'nuck-online',

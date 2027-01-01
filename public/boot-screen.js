@@ -47,7 +47,7 @@
     if (!tasks.fonts) {
       status.textContent = 'Cargando tipografías';
     } else if (!tasks.hero) {
-      status.textContent = 'Cargando portada';
+      status.textContent = 'Cargando marca';
     } else if (!tasks.page) {
       status.textContent = 'Preparando el estudio';
     } else {
@@ -151,7 +151,7 @@
   hero.onerror = function () {
     mark('hero');
   };
-  hero.src = 'nuck/home.webp';
+  hero.src = 'favicon.svg';
 
   if (document.readyState === 'complete') {
     mark('page');
