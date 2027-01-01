@@ -8,11 +8,203 @@
   <meta name="description" content="NeiverGames es un estudio de videojuegos. Uno de sus primeros proyectos es Nuck-Online, un duelo de dados 3×3.">
   <meta name="theme-color" content="#140c18">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="nuck/home.webp" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    #boot-screen { display: none; }
+    html.boot-on, html.boot-on body { overflow: hidden; }
+    html.boot-on #boot-screen {
+      display: grid;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(700px 320px at 50% 18%, rgba(255, 210, 58, 0.16), transparent 58%),
+        radial-gradient(520px 280px at 12% 88%, rgba(138, 48, 72, 0.28), transparent 55%),
+        repeating-linear-gradient(90deg, rgba(255, 246, 232, 0.03) 0 2px, transparent 2px 8px),
+        #140c18;
+      color: #fff6e8;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    }
+    .boot-stage { width: min(34rem, calc(100% - 2rem)); text-align: center; }
+    .boot-kicker {
+      margin: 0 0 1rem;
+      color: #ffd23a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .boot-dice { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 1.1rem; }
+    .boot-die {
+      width: 4.4rem;
+      height: 4.4rem;
+      border: 4px solid #1a120e;
+      border-radius: 16px;
+      box-shadow: 0 8px 0 #1a120e;
+      position: relative;
+    }
+    .boot-die--gold { background: #ffd23a; transform: rotate(-8deg); }
+    .boot-die--cream { background: #fff6e8; transform: rotate(10deg); }
+    .boot-die i {
+      position: absolute;
+      width: 0.62rem;
+      height: 0.62rem;
+      border-radius: 50%;
+      background: #1a120e;
+    }
+    .boot-die--gold i:nth-child(1) { top: 0.7rem; left: 0.7rem; }
+    .boot-die--gold i:nth-child(2) { top: 0.7rem; right: 0.7rem; }
+    .boot-die--gold i:nth-child(3) { top: 1.7rem; left: 1.7rem; }
+    .boot-die--gold i:nth-child(4) { bottom: 0.7rem; left: 0.7rem; }
+    .boot-die--gold i:nth-child(5) { bottom: 0.7rem; right: 0.7rem; }
+    .boot-die--cream i:nth-child(1) { top: 0.75rem; left: 0.75rem; }
+    .boot-die--cream i:nth-child(2) { top: 0.75rem; right: 0.75rem; }
+    .boot-die--cream i:nth-child(3) { top: 1.7rem; left: 0.75rem; }
+    .boot-die--cream i:nth-child(4) { top: 1.7rem; right: 0.75rem; }
+    .boot-die--cream i:nth-child(5) { bottom: 0.75rem; left: 0.75rem; }
+    .boot-die--cream i:nth-child(6) { bottom: 0.75rem; right: 0.75rem; }
+    .boot-word {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+      margin: 0;
+    }
+    .boot-word span {
+      display: grid;
+      place-items: center;
+      min-width: 1.7rem;
+      padding: 0.28rem 0.18rem 0.18rem;
+      border: 3px solid #1a120e;
+      border-radius: 8px;
+      background: #24182c;
+      color: #fff6e8;
+      font-family: Bungee, "Arial Black", sans-serif;
+      font-size: clamp(1.35rem, 5vw, 2.3rem);
+      line-height: 1;
+      box-shadow: 0 4px 0 #1a120e;
+    }
+    .boot-word--games { margin-top: 0.4rem; }
+    .boot-word--games span { background: #ffd23a; color: #1a120e; }
+    .boot-meter {
+      width: min(18rem, 80%);
+      height: 0.85rem;
+      margin: 1.3rem auto 0.7rem;
+      border: 3px solid #1a120e;
+      border-radius: 99px;
+      background: #1a1222;
+      overflow: hidden;
+    }
+    .boot-meter span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(180deg, #ffe27a, #f0b429);
+    }
+    #boot-status, .boot-skip {
+      margin: 0;
+      color: #cbb8c4;
+      font-size: 0.92rem;
+    }
+    .boot-skip { margin-top: 0.35rem; color: #ffd23a; font-weight: 700; }
+    html.boot-on .boot-die { animation: boot-drop 0.55s cubic-bezier(.2,.8,.2,1) both; }
+    html.boot-on .boot-die--cream { animation-delay: 0.08s; }
+    html.boot-on .boot-word span { animation: boot-tile 0.38s ease both; }
+    html.boot-on .boot-word span:nth-child(1) { animation-delay: 0.42s; }
+    html.boot-on .boot-word span:nth-child(2) { animation-delay: 0.5s; }
+    html.boot-on .boot-word span:nth-child(3) { animation-delay: 0.58s; }
+    html.boot-on .boot-word span:nth-child(4) { animation-delay: 0.66s; }
+    html.boot-on .boot-word span:nth-child(5) { animation-delay: 0.74s; }
+    html.boot-on .boot-word span:nth-child(6) { animation-delay: 0.82s; }
+    html.boot-on .boot-word--games span:nth-child(1) { animation-delay: 0.96s; }
+    html.boot-on .boot-word--games span:nth-child(2) { animation-delay: 1.04s; }
+    html.boot-on .boot-word--games span:nth-child(3) { animation-delay: 1.12s; }
+    html.boot-on .boot-word--games span:nth-child(4) { animation-delay: 1.2s; }
+    html.boot-on .boot-word--games span:nth-child(5) { animation-delay: 1.28s; }
+    html.boot-on #boot-screen.is-leaving { animation: boot-wipe 0.4s ease forwards; }
+    @keyframes boot-drop {
+      from { opacity: 0; transform: translateY(-46px) rotate(-18deg); }
+      to { opacity: 1; }
+    }
+    @keyframes boot-tile {
+      from { opacity: 0; transform: translateY(16px) scale(0.86); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes boot-wipe {
+      to { opacity: 0; transform: translateY(-8%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.boot-on .boot-die,
+      html.boot-on .boot-word span,
+      html.boot-on #boot-screen.is-leaving { animation: none; }
+    }
+  </style>
+  <script>
+    document.documentElement.classList.add('boot-on');
+    window.setTimeout(function () {
+      if (document.documentElement.classList.contains('boot-on') && !window.NeiverBoot) {
+        document.documentElement.classList.remove('boot-on');
+        document.documentElement.classList.add('boot-done');
+        var screen = document.getElementById('boot-screen');
+        if (screen) {
+          screen.hidden = true;
+        }
+      }
+    }, 4500);
+  </script>
 </head>
 <body>
+  <div
+    id="boot-screen"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="boot-title"
+    aria-describedby="boot-status"
+    tabindex="-1"
+  >
+    <div class="boot-stage">
+      <p class="boot-kicker">Estudio de videojuegos</p>
+      <div class="boot-dice" aria-hidden="true">
+        <div class="boot-die boot-die--gold"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="boot-die boot-die--cream"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="boot-word" aria-hidden="true">
+        <span>N</span><span>E</span><span>I</span><span>V</span><span>E</span><span>R</span>
+      </p>
+      <p class="boot-word boot-word--games" aria-hidden="true">
+        <span>G</span><span>A</span><span>M</span><span>E</span><span>S</span>
+      </p>
+      <h1 id="boot-title" class="boot-sr">NeiverGames</h1>
+      <div
+        class="boot-meter"
+        id="boot-meter"
+        role="progressbar"
+        aria-label="Carga del estudio"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <span id="boot-bar"></span>
+      </div>
+      <p id="boot-status">Cargando tipografías</p>
+      <p class="boot-skip">Pulsa para saltar</p>
+    </div>
+  </div>
+  <style>
+    .boot-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+  </style>
   <app-root></app-root>
+  <script src="boot-screen.js"></script>
 </body>
 </html>

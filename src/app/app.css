@@ -22,3 +22,8 @@
 main {
   display: block;
 }
+
+main:focus,
+main:focus-visible {
+  outline: none;
+}
