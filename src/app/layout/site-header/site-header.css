@@ -12,9 +12,8 @@
 
 .site-header.is-scrolled,
 .site-header.is-open {
-  background: color-mix(in srgb, var(--ink) 88%, transparent);
-  border-bottom-color: #0a0710;
-  backdrop-filter: blur(16px);
+  background: #170b28;
+  border-bottom-color: #ffd34d;
 }
 
 .site-header__bar {
@@ -31,57 +30,63 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
+  padding-right: 0.9rem;
+  background: #170b28;
   color: var(--paper);
   text-decoration: none;
 }
 
 .brand__mark {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 10px;
-  border: 2px solid #0a0710;
-  background: #120c1c;
+  width: 2.8rem;
+  height: 2.8rem;
+  image-rendering: pixelated;
 }
 
 .brand__name {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1.6rem;
+  line-height: 1;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.3rem;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  background: #170b28;
 }
 
 .nav a {
-  color: var(--muted);
+  padding: 0.45rem 0.9rem 0.55rem;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
   text-decoration: none;
-  font-weight: 600;
 }
 
 .nav a:hover,
 .nav a:focus-visible {
-  color: var(--paper);
+  background: #4a3766;
 }
 
-.nav__cta {
-  padding: 0.45rem 0.85rem;
-  border: 3px solid #0a0710;
-  border-radius: 12px;
-  background: var(--gold);
-  color: #120c1c !important;
-  box-shadow: 0 4px 0 #0a0710;
+.nav .nav__cta {
+  background: #ffd34d;
+  color: #2a1030;
+  box-shadow: inset 3px 3px 0 #fff0a8, inset -3px -5px 0 #d9781c;
 }
 
 .menu-toggle {
   display: none;
   align-items: center;
   gap: 0.6rem;
-  background: transparent;
+  min-height: 2.8rem;
+  padding: 0 0.9rem;
+  background: #170b28;
   border: 0;
   color: var(--paper);
-  font: inherit;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
   cursor: pointer;
 }
 
@@ -111,8 +116,8 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0.15rem;
-    background: #1a1022;
-    border-bottom: 3px solid #0a0710;
+    background: #170b28;
+    border-bottom: 3px solid #ffd34d;
   }
 
   .nav.is-open {
@@ -121,7 +126,7 @@
 
   .nav a {
     padding: 0.85rem 0.15rem;
-    font-size: 1.05rem;
+    font-size: 1.6rem;
   }
 
   .nav__cta {

@@ -34,7 +34,10 @@ describe('App', () => {
     expect(compiled.textContent).toContain('NeiverGames');
     expect(compiled.textContent).toContain('Nuck-Online');
     expect(heading?.textContent).toContain('Neiver');
-    expect(compiled.querySelector('.hero__lead')?.textContent).not.toContain('dados');
+    const hero = compiled.querySelector('.hero');
+    expect(hero?.textContent).toContain('Estudio de videojuegos');
+    expect(hero?.textContent).not.toMatch(/dados|cartas|fichas/i);
+    expect(hero?.querySelectorAll('.scene').length).toBe(4);
     const play = compiled.querySelector('a[href="https://nuck-online.netlify.app/"]');
     expect(play).toBeTruthy();
     expect(compiled.textContent).not.toContain('próximamente');

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PixelHero } from './pixel-hero/pixel-hero';
 
 export interface Project {
   id: string;
@@ -10,6 +11,7 @@ export interface Project {
 
 @Component({
   selector: 'app-home',
+  imports: [PixelHero],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

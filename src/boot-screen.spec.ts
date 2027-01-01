@@ -1,55 +1,63 @@
-describe('Boot screen', () => {
-  function mountBoot(): void {
-    document.documentElement.classList.add('boot-on');
-    document.documentElement.classList.remove('boot-done');
-    const existing = document.getElementById('boot-screen');
-    existing?.remove();
+describe('Pixel loading screen', () => {
+  const root = document.documentElement;
 
-    const screen = document.createElement('div');
-    screen.id = 'boot-screen';
-    screen.tabIndex = -1;
-    screen.innerHTML = `
-      <div id="boot-meter" role="progressbar" aria-valuenow="0"><span id="boot-bar"></span></div>
-      <p id="boot-status">Cargando tipografías</p>
+  function mountBoot(): HTMLElement {
+    root.classList.add('boot-on');
+    root.classList.remove('boot-done', 'world-ready');
+    window.neiverBootAt = performance.now();
+
+    const fixture = document.createElement('div');
+    fixture.id = 'boot-fixture';
+    fixture.innerHTML = `
+      <div id="boot-screen" tabindex="-1">
+        <div class="boot-world"></div>
+        <i data-pip></i><i data-pip></i><i data-pip></i><i data-pip></i>
+      </div>
+      <app-root><div data-pixel-world style="width: 480px; height: 300px"></div><main id="contenido"></main></app-root>
     `;
-    document.body.appendChild(screen);
-
-    if (!document.getElementById('contenido')) {
-      const main = document.createElement('main');
-      main.id = 'contenido';
-      document.body.appendChild(main);
-    }
+    document.body.appendChild(fixture);
+    return fixture;
   }
 
-  async function loadBootScript(): Promise<void> {
+  async function loadWorldScript(): Promise<void> {
     await new Promise<void>((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = '/boot-screen.js';
+      script.src = '/pixel-world.js';
       script.onload = () => resolve();
-      script.onerror = () => reject(new Error('boot-screen.js failed to load'));
-      document.body.appendChild(script);
+      script.onerror = () => reject(new Error('pixel-world.js failed to load'));
+      document.getElementById('boot-fixture')?.appendChild(script);
     });
   }
 
   afterEach(() => {
-    document.getElementById('boot-screen')?.remove();
-    document.documentElement.classList.remove('boot-on', 'boot-done');
-    document.querySelectorAll('script[src="/boot-screen.js"]').forEach((node) => node.remove());
+    window.NeiverWorld?.pause(true);
+    delete window.NeiverWorld;
+    document.getElementById('boot-fixture')?.remove();
+    root.classList.remove('boot-on', 'boot-done', 'world-ready');
   });
 
-  it('goes away after skip', async () => {
-    mountBoot();
-    await loadBootScript();
+  it('hands the world to the page as soon as it is skipped', async () => {
+    const fixture = mountBoot();
+    await loadWorldScript();
+    const screen = fixture.querySelector<HTMLElement>('#boot-screen')!;
+    expect(screen.querySelector('canvas')).toBeTruthy();
+    expect(fixture.querySelector('app-root')?.hasAttribute('inert')).toBeTrue();
 
-    const screen = document.getElementById('boot-screen');
-    expect(screen).toBeTruthy();
-    expect(document.documentElement.classList.contains('boot-on')).toBeTrue();
+    screen.click();
 
-    screen?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    await new Promise((resolve) => setTimeout(resolve, 600));
-
-    expect(document.documentElement.classList.contains('boot-on')).toBeFalse();
-    expect(document.documentElement.classList.contains('boot-done')).toBeTrue();
-    expect(document.getElementById('boot-screen')?.hidden).toBeTrue();
+    expect(root.classList.contains('boot-on')).toBeFalse();
+    expect(root.classList.contains('boot-done')).toBeTrue();
+    expect(screen.hidden).toBeTrue();
+    expect(fixture.querySelector('app-root')?.hasAttribute('inert')).toBeFalse();
+    expect(fixture.querySelector('[data-pixel-world] canvas')).toBeTruthy();
   });
+
+  it('always ends by itself before the hard maximum', async () => {
+    const fixture = mountBoot();
+    await loadWorldScript();
+    await new Promise((resolve) => setTimeout(resolve, 4400));
+
+    expect(root.classList.contains('boot-done')).toBeTrue();
+    expect(fixture.querySelector('[data-pixel-world] canvas')).toBeTruthy();
+  }, 8000);
 });

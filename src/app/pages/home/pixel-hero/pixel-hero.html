@@ -1,0 +1,36 @@
+<section class="hero" id="inicio" aria-labelledby="titulo-estudio">
+  <div class="hero__world" data-pixel-world #stage></div>
+  <h1 class="hero__name" id="titulo-estudio">Neiver Games</h1>
+
+  <div class="hud">
+    <div class="hud__box">
+      <p class="hud__kicker">Estudio de videojuegos</p>
+      <p class="hud__text">Hacemos videojuegos para jugar. ¿Te vienes?</p>
+      <a class="px-btn" href="#proyectos">Ver proyectos</a>
+    </div>
+
+    <div class="hud__tools">
+      <div class="scenes" role="group" aria-label="Cambiar el escenario">
+        @for (scene of scenes; track scene.id) {
+          <button
+            type="button"
+            class="scene"
+            [class.is-on]="world() === $index"
+            [attr.aria-pressed]="world() === $index"
+            (click)="go($index)"
+          >
+            <span class="scene__art" [attr.data-scene]="scene.id" aria-hidden="true"></span>
+            <span class="scene__name">{{ scene.name }}</span>
+          </button>
+        }
+      </div>
+      <p class="hud__keys">
+        <span class="hud__keys-full"><kbd>←</kbd> <kbd>→</kbd> corre <kbd>↑</kbd> salta <kbd>X</kbd> dash</span>
+        <span class="hud__keys-touch">Toca el escenario para saltar</span>
+        <button type="button" class="px-link" (click)="togglePause()">{{ paused() ? 'Animar' : 'Pausar' }}</button>
+      </p>
+    </div>
+  </div>
+
+  <p class="hud__gems" aria-hidden="true" [class.is-on]="gems() > 0"><span class="hud__gem"></span>{{ gems() }}</p>
+</section>
