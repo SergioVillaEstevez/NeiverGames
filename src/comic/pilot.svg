@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 520 350">
+<g stroke="#1b1035" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+ <!-- far fin -->
+ <path fill="#0a8fd6" d="M150 150C120 110 90 84 48 76c10 34 22 66 44 96z"/>
+ <!-- nozzle -->
+ <path fill="#8f93b8" d="M84 168L44 156c-10 30-10 66 0 96l42-14z"/>
+ <path fill="#1b1035" d="M46 166c-12 26-12 54 0 78 8-24 8-54 0-78z"/>
+ <!-- hull -->
+ <path fill="#ff7a00" stroke-width="12" d="M76 206c0-54 70-76 168-76 104 0 178 32 202 76-26 52-106 84-206 84-98 0-164-30-164-84z"/>
+ <path fill="#fff3d6" d="M84 234c60 22 210 26 346-2-36 36-110 58-190 58-82 0-136-20-156-56z"/>
+ <path fill="url(#ht)" stroke="none" opacity=".55" d="M100 256c80 20 190 20 290-4-38 24-90 36-150 36-66 0-112-12-140-32z"/>
+ <path fill="#ffb347" stroke="none" d="M330 156c32 8 58 20 76 36-26-8-52-14-82-18z"/>
+ <path fill="none" stroke-width="7" d="M122 158c-10 30-10 66 2 98"/>
+ <circle cx="352" cy="212" r="15" fill="#ffd400" stroke-width="8"/>
+ <!-- cannon -->
+ <path fill="#5a5f8f" d="M424 178h44v56h-44z"/>
+ <path fill="#ffd400" d="M462 166h34c8 24 8 56 0 80h-34c-8-24-8-56 0-80z"/>
+ <path fill="#1b1035" d="M496 180c8 14 8 38 0 52-8-14-8-38 0-52z"/>
+ <!-- cockpit -->
+ <path fill="#3b2a7a" d="M150 138c20-20 150-22 178 2-20 18-150 20-178-2z"/>
+ <!-- scarf -->
+ <path fill="#ff2e43" d="M190 118C140 92 92 96 30 52c10 30 4 44-14 62 34 2 50 12 66 32 40-18 72-10 110 2z"/>
+ <path fill="none" stroke="#ff9aa4" stroke-width="6" d="M60 86c36 20 72 20 112 38"/>
+ <!-- gills -->
+ <path fill="#ff2e7e" d="M176 60C140 34 112 26 76 30c12 8 20 14 24 22-12 0-22 4-32 12 32 2 60 14 100 28zM178 32C156 2 136-8 104-12c8 10 10 18 10 26 20 4 36 14 60 42zM172 92c-30-4-54 0-78 14 14 2 22 6 30 12 20-6 38-6 60 0z"/>
+ <path fill="#ff2e7e" d="M322 36c8-22 24-34 50-42-4 12-4 20-2 28 14-2 24 0 36 6-28 8-48 20-74 38z"/>
+ <!-- head -->
+ <path fill="#ff9ecb" stroke-width="12" d="M170 74C168 18 210-8 258-6c50 2 86 34 84 82-2 42-40 62-90 62-48 0-80-22-82-64z"/>
+ <path fill="#ff6fae" stroke="none" d="M178 92c14 36 60 46 104 38 24-4 42-14 52-30-8 24-38 34-80 34-42 0-70-14-76-42z"/>
+ <path fill="#ffd3e8" stroke="none" d="M206 18c12-12 28-16 44-14l-2 10c-14 0-26 4-36 12z"/>
+ <!-- goggles strap -->
+ <path fill="#1b1035" stroke="none" d="M172 48c44-16 120-14 166 4l2 14c-50-18-122-18-170-2z"/>
+ <!-- eyes -->
+ <circle cx="248" cy="56" r="33" fill="#fff" stroke="#ffd400" stroke-width="20"/><circle cx="248" cy="56" r="40" fill="none" stroke-width="8"/><circle cx="248" cy="56" r="26" fill="#fff" stroke-width="7"/>
+ <circle cx="318" cy="58" r="26" fill="#fff" stroke="#ffd400" stroke-width="18"/><circle cx="318" cy="58" r="34" fill="none" stroke-width="8"/><circle cx="318" cy="58" r="21" fill="#fff" stroke-width="7"/>
+ <circle cx="257" cy="60" r="12" fill="#1b1035" stroke="none"/><circle cx="325" cy="61" r="10" fill="#1b1035" stroke="none"/>
+ <circle cx="261" cy="55" r="4" fill="#fff" stroke="none"/><circle cx="328" cy="57" r="3.5" fill="#fff" stroke="none"/>
+ <path fill="#ff9ecb" stroke-width="7" d="M224 42c16-10 36-8 50 4l-4-16c-14-10-32-8-44 0zM300 46c12-10 26-10 38-2l-4-14c-12-6-24-4-32 2z"/>
+ <!-- grin -->
+ <path fill="#7a0f2b" stroke-width="8" d="M220 98c34 10 74 8 108-4 0 20-20 36-50 36-32 2-54-12-58-32z"/>
+ <path fill="#fff" stroke="none" d="M228 103c32 7 64 5 92-3l-4 11c-26 6-56 7-82 2z"/>
+ <!-- windshield -->
+ <path fill="#bff3ff" fill-opacity=".85" d="M318 138c6-26 22-46 46-58 14 22 20 44 18 70z"/>
+ <path fill="none" stroke="#fff" stroke-width="7" d="M342 126c2-12 8-20 14-26"/>
+ <!-- arm -->
+ <path fill="#ff9ecb" stroke-width="9" d="M300 128c16-14 38-12 44 2 4 14-10 22-26 20-14 0-26-10-18-22z"/>
+ <!-- near wing -->
+ <path fill="#16b8ff" stroke-width="11" d="M176 218c44-12 92-10 124 2-34 30-86 72-156 84-14 2-18-12-10-22 16-20 30-38 42-64z"/>
+ <path fill="#fff" stroke="none" d="M190 230c26-8 52-8 76-4l-20 14c-22-4-42-2-64 4z"/>
+</g></svg>

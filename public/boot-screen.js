@@ -6,12 +6,12 @@
   }
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var minMs = reduced ? 640 : 2000;
-  var maxMs = reduced ? 1500 : 4200;
-  var exitMs = reduced ? 80 : 400;
-  var tasks = { fonts: false, hero: false, page: false };
-  var finished = false;
+  var minMs = reduced ? 900 : 2380;
+  var maxMs = reduced ? 1600 : 4000;
+  var exitMs = reduced ? 200 : 560;
+  var tasks = { page: false, fonts: false, art: false };
   var left = false;
+  var timers = [];
 
   var bar = document.getElementById('boot-bar');
   var meter = document.getElementById('boot-meter');
@@ -21,72 +21,61 @@
   if (app) {
     app.setAttribute('aria-hidden', 'true');
   }
-
+  if (reduced) {
+    screen.classList.add('settled');
+  }
   screen.hidden = false;
   screen.focus({ preventScroll: true });
 
-  function completedCount() {
-    return Object.keys(tasks).filter(function (key) {
-      return tasks[key];
-    }).length;
+  function later(fn, atMs) {
+    timers.push(window.setTimeout(fn, Math.max(0, atMs - performance.now())));
   }
 
   function renderProgress() {
-    var total = Object.keys(tasks).length;
-    var done = completedCount();
-    var pct = Math.round((done / total) * 100);
+    var keys = Object.keys(tasks);
+    var done = keys.filter(function (key) { return tasks[key]; }).length;
     if (bar) {
-      bar.style.width = pct + '%';
+      bar.style.transform = 'scaleX(' + Math.max(0.04, done / keys.length) + ')';
     }
     if (meter) {
-      meter.setAttribute('aria-valuenow', String(pct));
+      meter.setAttribute('aria-valuenow', String(Math.round((done / keys.length) * 100)));
     }
-    if (!status) {
-      return;
-    }
-    if (!tasks.fonts) {
-      status.textContent = 'Cargando tipografías';
-    } else if (!tasks.hero) {
-      status.textContent = 'Cargando marca';
-    } else if (!tasks.page) {
-      status.textContent = 'Preparando el estudio';
-    } else {
-      status.textContent = 'Estudio listo';
-    }
-  }
-
-  function assetsReady() {
-    return tasks.fonts && tasks.hero && tasks.page;
-  }
-
-  function scrollToHash() {
-    var hash = window.location.hash;
-    if (!hash) {
-      return;
-    }
-    var target = document.querySelector(hash);
-    if (target) {
-      target.scrollIntoView();
+    if (status) {
+      status.textContent = done === keys.length ? 'Listo' : 'Cargando';
     }
   }
 
   function unlock() {
     root.classList.remove('boot-on');
     root.classList.add('boot-done');
+    screen.hidden = true;
+    screen.setAttribute('aria-hidden', 'true');
     if (app) {
       app.removeAttribute('aria-hidden');
     }
-    screen.hidden = true;
-    screen.setAttribute('aria-hidden', 'true');
-    scrollToHash();
-    window.setTimeout(scrollToHash, 120);
+    var hash = window.location.hash;
+    var target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant' });
+    }
     var main = document.getElementById('contenido');
     if (main) {
-      if (!main.hasAttribute('tabindex')) {
-        main.setAttribute('tabindex', '-1');
-      }
+      main.setAttribute('tabindex', '-1');
       main.focus({ preventScroll: true });
     }
+  }
+
+  // The lower half is a copy of the finished cover, made while the cover holds still.
+  function prepareTear() {
+    var half = screen.querySelector('.ha');
+    if (reduced || !half || screen.querySelector('.hb')) {
+      return;
+    }
+    var copy = half.cloneNode(true);
+    copy.className = 'bx-half hb';
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('.bx-p, .bx-fly').forEach(function (node) { node.remove(); });
+    screen.insertBefore(copy, half);
   }
 
   function leave() {
@@ -94,23 +83,13 @@
       return;
     }
     left = true;
-    finished = true;
-    screen.classList.add('is-leaving');
+    timers.forEach(window.clearTimeout);
+    window.removeEventListener('keydown', skip);
+    prepareTear();
+    screen.classList.add('settled', reduced ? 'is-fading' : 'is-torn');
+    root.classList.add('boot-leaving');
+    window.dispatchEvent(new CustomEvent('neiver:reveal'));
     window.setTimeout(unlock, exitMs);
-  }
-
-  function maybeLeave() {
-    if (finished) {
-      return;
-    }
-    var elapsed = performance.now();
-    if (elapsed + 32 >= maxMs || (assetsReady() && elapsed + 32 >= minMs)) {
-      leave();
-      return;
-    }
-    if (assetsReady()) {
-      window.setTimeout(maybeLeave, Math.max(16, minMs - elapsed));
-    }
   }
 
   function mark(task) {
@@ -119,55 +98,49 @@
     }
     tasks[task] = true;
     renderProgress();
-    maybeLeave();
+    if (tasks.page && tasks.fonts && tasks.art && !left) {
+      later(leave, minMs);
+    }
   }
 
   function skip(event) {
     if (event.type === 'keydown' && (event.metaKey || event.ctrlKey || event.altKey)) {
       return;
     }
+    if (event.type === 'keydown' && event.key === ' ') {
+      event.preventDefault();
+    }
     leave();
   }
 
   screen.addEventListener('click', skip);
   window.addEventListener('keydown', skip);
-
   renderProgress();
 
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () {
-      mark('fonts');
-    }).catch(function () {
-      mark('fonts');
-    });
+  if (document.fonts && document.fonts.load) {
+    Promise.all([
+      document.fonts.load('16px "Dela Gothic One"'),
+      document.fonts.load('600 16px "IBM Plex Sans"'),
+    ]).then(function () { mark('fonts'); }, function () { mark('fonts'); });
   } else {
     mark('fonts');
   }
 
-  var hero = new Image();
-  hero.onload = function () {
-    mark('hero');
-  };
-  hero.onerror = function () {
-    mark('hero');
-  };
-  hero.src = 'favicon.svg';
+  // The hero reports once its sprites are painted.
+  if (window.NeiverHeroReady) {
+    mark('art');
+  } else {
+    window.addEventListener('neiver:art', function () { mark('art'); }, { once: true });
+  }
 
   if (document.readyState === 'complete') {
     mark('page');
   } else {
-    window.addEventListener('load', function () {
-      mark('page');
-    });
+    window.addEventListener('load', function () { mark('page'); }, { once: true });
   }
 
-  window.setTimeout(maybeLeave, Math.max(0, minMs - performance.now()));
-  window.setTimeout(function () {
-    leave();
-  }, Math.max(0, maxMs - performance.now()));
+  later(prepareTear, 2080);
+  later(leave, maxMs);
 
-  window.NeiverBoot = {
-    tasks: tasks,
-    skip: leave,
-  };
+  window.NeiverBoot = { tasks: tasks, skip: leave };
 })();

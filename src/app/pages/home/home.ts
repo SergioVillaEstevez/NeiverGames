@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Hero } from './hero/hero';
 
 export interface Project {
   id: string;
@@ -10,8 +11,8 @@ export interface Project {
 
 @Component({
   selector: 'app-home',
+  imports: [Hero],
   templateUrl: './home.html',
-  styleUrl: './home.css',
 })
 export class Home {
   protected readonly projects: Project[] = [

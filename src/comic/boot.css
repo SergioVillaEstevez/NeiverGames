@@ -1,0 +1,128 @@
+#boot-screen{display:none}
+html.boot-on,html.boot-on body{overflow:hidden}
+html.boot-on #boot-screen{display:block}
+#boot-screen{--ink:#1b1035;position:fixed;inset:0;z-index:200;overflow:hidden;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent;contain:strict}
+#boot-screen[hidden]{display:none!important}
+#boot-screen svg{display:block;overflow:visible}symbol{overflow:visible}
+.bx-half,.bx-clip,.bx-stage,.bx-in,.bx-p,.bx-p>.bg,.bx-cover,.bx-frame{position:absolute;inset:0}
+.bx-half{will-change:transform}
+.bx-paper{position:absolute;inset:0;width:100%;height:100%;display:none!important}
+.bx-clip{background:#ff3d8b}
+.bx-stage{overflow:hidden}
+.bx-in{inset:-3%}
+.bx-rays{position:absolute;left:50%;top:50%;width:230vmax;height:230vmax;margin:-115vmax;background:repeating-conic-gradient(#ff3d8b 0 7.5deg,#ff5a9e 7.5deg 15deg)}
+.bx-dots{position:absolute;inset:0;background:radial-gradient(circle,#ffe600 32%,transparent 35%) 0 0/22px 22px;-webkit-mask:linear-gradient(20deg,#000,transparent 46%);mask:linear-gradient(20deg,#000,transparent 46%)}
+.bx-p{will-change:transform}
+.bx-p>.bg{clip-path:polygon(var(--pg))}
+.bx-p>.bg>svg{position:absolute;width:100%;height:100%}
+.bx-frame{width:100%;height:100%}
+.bx-frame polygon{fill:none;stroke:var(--ink);stroke-width:14;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
+.bx-ch,.bx-w{position:absolute}
+.bx-ch{will-change:transform}.bx-w{z-index:2}
+.bx-ch svg,.bx-w svg{width:100%;height:auto}
+.pt{display:none!important}
+/* Landscape layout */
+.pA{--pg:0 0,45% 0,33% 100%,0 100%}.pB{--pg:46.2% 0,100% 0,100% 41%,41% 51%}.pC{--pg:40.6% 54.2%,70.5% 49.2%,65% 100%,35.1% 100%}.pD{--pg:71.8% 49%,100% 44.2%,100% 100%,66.3% 100%}
+.pA .bx-ch{width:max(43vw,69vh);left:-1vw;bottom:1vh}
+.pB .bx-ch{width:max(44vw,60vh);right:4vw;top:6vh}
+.pC .bx-ch{width:max(26vw,42vh);left:38.5vw;bottom:2vh}
+.pD .bx-ch{width:max(33vw,54vh);right:-3vw;top:50vh}
+.pA .bx-w{width:25vw;left:3vw;top:5vh;transform:rotate(-9deg)}
+.pB .bx-w{width:19vw;right:3vw;top:30vh;transform:rotate(7deg)}
+.pC .bx-w{width:13vw;left:36vw;bottom:22vh;transform:rotate(-8deg)}
+.pD .bx-w{width:19vw;right:2vw;bottom:5vh;transform:rotate(5deg)}
+.bx-burst{position:absolute;left:50%;top:50%;width:max(120vw,150vh);margin-left:calc(max(120vw,150vh)/-2);margin-top:calc(max(120vw,150vh)*-.31);will-change:transform}
+.bx-name{position:absolute;left:50%;top:50%;width:min(92vw,140vh);margin-left:calc(min(92vw,140vh)/-2);margin-top:calc(min(92vw,140vh)*-.225)}
+.bx-row{will-change:transform;position:relative}.bx-claw{position:absolute;width:13.5%;top:-4.5%;left:33.5%}.bx-claw.k2{left:55.5%;transform:scaleX(-1)}
+.bx-row+.bx-row{margin:-2.2% 11% 0}
+.cK{width:max(42vw,67vh);left:50%;margin-left:calc(max(42vw,67vh)/-2);top:-4vh}
+.cH{width:max(23vw,37vh);right:2vw;top:-2vh}
+.cP{width:max(31vw,48vh);left:0;top:5vh}
+.cB{width:max(31vw,50vh);left:-1.5vw;bottom:-5vh}
+.cG{width:max(35vw,56vh);right:-2vw;bottom:-2vh}
+.cS{width:21vw;left:39vw;bottom:5vh}
+.bx-fly{position:absolute;width:max(44vw,60vh);left:0;top:0;will-change:transform;opacity:0}
+.bx-fly svg{width:100%;height:auto}
+.bx-hud{position:absolute;left:50%;bottom:max(16px,2.4vh);transform:translateX(-50%);width:min(440px,74vw);z-index:5;text-align:center;font:900 13px/1 "Dela Gothic One","Arial Black",Impact,sans-serif;color:#fff;text-transform:uppercase}
+.bx-bar{height:22px;padding:4px;background:var(--ink);transform:skewX(-22deg);box-shadow:0 0 0 3px #fff,0 0 0 8px var(--ink)}
+.bx-bar>span{display:block;height:100%;width:100%;transform:scaleX(.04);transform-origin:0 50%;background:repeating-linear-gradient(90deg,#c6f432 0 26px,#8fe000 26px 30px);transition:transform .22s cubic-bezier(.2,1.6,.4,1)}
+.bx-skip{display:inline-block;margin:14px 0 0;padding:6px 12px;background:#ffe600;color:var(--ink);border:4px solid var(--ink);transform:rotate(-1.5deg)}
+.boot-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-aspect-ratio:1/1){
+.pt{display:block!important}.ls{display:none!important}
+.pA{--pg:0 0,100% 0,100% 29%,0 36%}.pB{--pg:0 37.4%,100% 30.4%,100% 51%,0 58%}.pC{--pg:0 59.4%,54% 55.6%,45% 100%,0 100%}.pD{--pg:57% 55.4%,100% 52.4%,100% 100%,48% 100%}
+.pA .bx-ch{width:88vw;left:12vw;top:3.5vh}
+.pB .bx-ch{width:104vw;right:-6vw;top:32vh}
+.pC .bx-ch{width:62vw;left:-6vw;bottom:3vh}
+.pD .bx-ch{width:78vw;right:-16vw;top:58vh}
+.pA .bx-w{width:42vw;left:3vw;top:3vh}.pB .bx-w{width:44vw;right:auto;left:3vw;top:38vh}.pC .bx-w{width:34vw;left:3vw;bottom:15vh}.pD .bx-w{width:42vw;right:2vw;bottom:15vh}
+.bx-burst{width:210vw;margin-left:-105vw;margin-top:-68vw}
+.bx-row+.bx-row{margin:-3% 4% 0}.bx-name{width:min(99vw,62vh);margin-left:calc(min(99vw,62vh)/-2);margin-top:calc(min(99vw,62vh)*-.6)}
+.cK{width:108vw;margin-left:-54vw;top:-3vh}
+.cH{width:47vw;right:-4vw;top:14vh}
+.cP{width:58vw;left:-5vw;top:13vh}
+.bx-claw{width:17%;left:17%;top:-3%}.bx-claw.k2{left:66%}.cB{width:62vw;left:-5vw;bottom:5.5vh}
+.cG{width:68vw;right:-9vw;bottom:6vh}
+.cS{width:38vw;left:56vw;bottom:29vh}
+.bx-fly{width:96vw}
+}
+/* Motion: the resting state of every element is its final frame */
+@media (prefers-reduced-motion:no-preference){
+#boot-screen:not(.settled) .bx-in{animation:bx-shake 2.4s linear both}
+#boot-screen:not(.settled) .bx-rays{animation:bx-spin 9s linear infinite}
+#boot-screen:not(.settled) .bx-p{animation:bx-slam .2s cubic-bezier(.5,0,1,.7) both var(--d)}
+.pA{--d:.02s;--fx:-70%;--fy:-12%}.pB{--d:.24s;--fx:72%;--fy:-26%}.pC{--d:.48s;--fx:-8%;--fy:80%}.pD{--d:.7s;--fx:70%;--fy:40%}
+#boot-screen:not(.settled) .bx-p .bx-ch{animation:bx-lunge .9s cubic-bezier(.12,.9,.3,1) both calc(var(--d) + .12s)}
+#boot-screen:not(.settled) .bx-w{animation:bx-pop .26s cubic-bezier(.2,1.9,.5,1) both calc(var(--d) + .2s)}
+#boot-screen:not(.settled) .bx-fly{animation:bx-fly .5s cubic-bezier(.45,.1,.75,.9) both .9s}
+#boot-screen:not(.settled) .bx-burst{animation:bx-burst .22s cubic-bezier(.2,.8,.3,1) both 1.36s}
+#boot-screen:not(.settled) .bx-wash{animation:bx-wash .22s linear both 1.12s}
+#boot-screen:not(.settled) .r1{--fy:-190%;--r:-7deg;animation:bx-smash .2s cubic-bezier(.6,0,1,.6) both 1.24s}
+#boot-screen:not(.settled) .r2{--fy:210%;--r:6deg;animation:bx-smash .2s cubic-bezier(.6,0,1,.6) both 1.42s}
+#boot-screen:not(.settled) .bx-cover .bx-ch{animation:bx-leap .34s cubic-bezier(.2,1.5,.45,1) both var(--d)}
+#boot-screen:not(.settled) .bx-cover .bx-ch>div{animation:bx-boil 1.2s steps(1) infinite var(--b,0s)}
+.cK{--d:1.5s;--fx:0;--fy:62%}.cP{--d:1.56s;--fx:80%;--fy:60%}.cH{--d:1.62s;--fx:-90%;--fy:60%;--b:-.2s}.cB{--d:1.66s;--fx:60%;--fy:-10%;--b:-.3s}.cG{--d:1.72s;--fx:-70%;--fy:-10%;--b:-.1s}
+.bx-cover .bx-w{--d:1.62s}
+}
+@keyframes bx-slam{0%{transform:translate(var(--fx),var(--fy)) rotate(5deg) scale(1.15)}100%{transform:none}}
+@keyframes bx-lunge{0%{transform:scale(.62) translate(-8%,10%)}55%{transform:scale(1.04)}100%{transform:scale(1.08)}}
+@keyframes bx-pop{0%{opacity:0;scale:.2}30%{opacity:1}100%{scale:1}}
+@keyframes bx-fly{0%{opacity:1;transform:translate(-90vw,86vh) rotate(-24deg) scale(.7)}99%{opacity:1}100%{opacity:0;transform:translate(112vw,-48vh) rotate(-24deg) scale(1.7)}}
+@keyframes bx-burst{0%{transform:scale(0) rotate(-20deg)}100%{transform:none}}
+@keyframes bx-wash{0%{transform:scale(0)}100%{transform:none}}
+@keyframes bx-smash{0%{transform:translateY(var(--fy)) scale(1.45) rotate(var(--r))}100%{transform:none}}
+@keyframes bx-leap{0%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.3)}20%{opacity:1}100%{transform:none}}
+@keyframes bx-boil{0%{transform:rotate(-1.1deg)}33%{transform:rotate(.9deg) translateY(-1%)}66%{transform:rotate(-.2deg) translateY(.6%)}}
+@keyframes bx-spin{to{transform:rotate(90deg)}}
+@keyframes bx-shake{
+0%,8%{transform:none}9%{transform:translate(1.3%,.6%)}11%{transform:translate(-.5%,-.2%)}13%,18%{transform:none}
+19%{transform:translate(-1.3%,.7%)}21%{transform:translate(.5%,-.2%)}23%,28%{transform:none}
+29%{transform:translate(.3%,-1.4%)}31%{transform:translate(-.1%,.5%)}33%,37.2%{transform:none}
+38.2%{transform:translate(-1%,-.6%)}42%,59.5%{transform:none}
+60.3%{transform:translate(0,1.5%)}64.5%,67%{transform:none}
+67.8%{transform:translate(0,-1.8%) scale(1.025) rotate(.3deg)}73%,100%{transform:none}}
+/* Tear */
+#boot-screen.settled .bx-p,#boot-screen.settled .bx-fly{display:none}
+#boot-screen.is-torn{pointer-events:none}
+.is-torn .bx-paper{display:block!important}
+.is-torn .ha .bx-clip{clip-path:polygon(var(--ca))}
+.is-torn .hb .bx-clip{clip-path:polygon(var(--cb))}
+.is-torn .ha{animation:bx-ta .56s cubic-bezier(.7,0,.9,.55) forwards}
+.is-torn .hb{animation:bx-tb .56s cubic-bezier(.7,0,.9,.55) forwards}
+@keyframes bx-ta{0%{transform:none}22%{transform:translate(-.3%,-1.2%) rotate(-.3deg)}34%{transform:translate(-.3%,-1.3%) rotate(-.3deg)}100%{transform:translate(-11%,-95%) rotate(-4deg)}}
+@keyframes bx-tb{0%{transform:none}22%{transform:translate(.3%,1.2%) rotate(.2deg)}34%{transform:translate(.3%,1.3%) rotate(.3deg)}100%{transform:translate(9%,99%) rotate(3.5deg)}}
+/* Portrait bands stay on screen unless the slam travels a full panel height. */
+@media (prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){
+.pA{--fx:-8%;--fy:-125%}.pB{--fx:10%;--fy:-125%}.pC{--fx:-6%;--fy:125%}.pD{--fx:8%;--fy:125%}
+#boot-screen:not(.settled) .r1{--fy:-280%}
+#boot-screen:not(.settled) .r2{--fy:320%}
+#boot-screen:not(.settled) .bx-in{animation-name:bx-shake-port}
+}
+@keyframes bx-shake-port{
+0%,8%{transform:none}9%{transform:translate(.45%,.2%)}11%{transform:translate(-.18%,-.08%)}13%,18%{transform:none}
+19%{transform:translate(-.45%,.22%)}21%{transform:translate(.16%,-.08%)}23%,28%{transform:none}
+29%{transform:translate(.1%,-.4%)}31%{transform:translate(-.04%,.16%)}33%,37.2%{transform:none}
+38.2%{transform:translate(-.32%,-.18%)}42%,59.5%{transform:none}
+60.3%{transform:translate(0,.45%)}64.5%,67%{transform:none}
+67.8%{transform:translate(0,-.5%) scale(1.012) rotate(.15deg)}73%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){#boot-screen .bx-p,#boot-screen .bx-fly{display:none}#boot-screen.is-fading{opacity:0;transition:opacity .2s}.bx-bar>span{transition:none}}

@@ -1,0 +1,64 @@
+<section class="hero" id="inicio" #stage>
+  <h1 class="sr-only">NeiverGames</h1>
+
+  <div class="scene" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="sky-dots"></div>
+    <svg class="cloud cloud--1" viewBox="-10 -10 420 190"><use href="#c-cloud" /></svg>
+    <svg class="cloud cloud--2" viewBox="-10 -10 420 190"><use href="#c-cloud" /></svg>
+    <svg class="cloud cloud--3" viewBox="-10 -10 420 190"><use href="#c-cloud" /></svg>
+    <svg class="skyline" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice"><use href="#c-skyline" /></svg>
+
+    <div class="kaiju" #kaiju>
+      <div class="kaiju__body">
+        <svg class="kaiju__arm" viewBox="0 0 420 560"><use href="#c-kaiju-arm" /></svg>
+        <svg class="kaiju__arm kaiju__arm--r" viewBox="0 0 420 560"><use href="#c-kaiju-arm" /></svg>
+        <div class="kaiju__face" #kaijuFace>
+          <svg viewBox="0 0 900 900">
+            <use href="#c-kaiju-b" />
+            <g #pupils class="kaiju__pupils" stroke="#1b1035">
+              <circle cx="350" cy="280" r="30" fill="#ff2e43" stroke-width="9" /><circle cx="350" cy="280" r="13" fill="#1b1035" stroke="none" /><circle cx="340" cy="268" r="7" fill="#fff" stroke="none" />
+              <circle cx="558" cy="284" r="25" fill="#ff2e43" stroke-width="9" /><circle cx="558" cy="284" r="11" fill="#1b1035" stroke="none" /><circle cx="550" cy="274" r="6" fill="#fff" stroke="none" />
+            </g>
+            <g class="kaiju__ouch" stroke="#1b1035" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="342" cy="268" rx="94" ry="90" fill="#8a3dff" stroke="none" /><ellipse cx="560" cy="272" rx="78" ry="76" fill="#8a3dff" stroke="none" />
+              <path fill="none" d="M286 220l90 48-90 48M618 224l-84 48 84 48" />
+              <path fill="#9be9ff" stroke-width="11" d="M214 300c-34 30-44 62-20 80 26 10 42-20 20-80zM690 300c34 30 44 62 20 80-26 10-42-20-20-80z" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <svg class="city" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice"><use href="#c-city" /></svg>
+    <div class="road"></div>
+    <div class="granny"><svg viewBox="-30 -20 760 480"><use href="#c-granny" /></svg></div>
+    <div class="boxer" #boxer><svg viewBox="-20 -10 680 660"><use href="#c-boxer" /></svg></div>
+
+    <div class="name-still">
+      <svg viewBox="-24 -40 1568 490"><use href="#c-logo0" /></svg>
+      <svg viewBox="-24 -40 1568 490"><use href="#c-logo1" /></svg>
+    </div>
+  </div>
+
+  <canvas #canvas class="hero__canvas" aria-hidden="true"></canvas>
+
+  <div class="hero__hud">
+    <div class="meter" aria-hidden="true"><span [style.transform]="'scaleX(' + power() + ')'"></span></div>
+    <p class="score" aria-hidden="true">{{ score() }}</p>
+    <button class="pause" type="button" (click)="togglePause()" [attr.aria-label]="paused() ? 'Reanudar la animación' : 'Pausar la animación'">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        @if (paused()) { <path d="M6 3l15 9-15 9z" /> } @else { <path d="M5 3h5v18H5zM14 3h5v18h-5z" /> }
+      </svg>
+    </button>
+  </div>
+
+  <div class="hero__caption" #caption>
+    <div class="hen" #hen aria-hidden="true"><svg viewBox="-40 -20 640 680"><use href="#c-hen" /></svg></div>
+    <p class="hero__lead">Hacemos videojuegos. Dispara a las letras, tumba al monstruo y, cuando quieras, pasa a jugar en serio.</p>
+    <div class="hero__actions">
+      <a class="btn btn--red" href="#proyectos">Ver los juegos</a>
+      <a class="btn" href="#estudio">El estudio</a>
+    </div>
+  </div>
+</section>

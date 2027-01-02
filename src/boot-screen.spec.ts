@@ -46,7 +46,7 @@ describe('Boot screen', () => {
     expect(document.documentElement.classList.contains('boot-on')).toBeTrue();
 
     screen?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    await new Promise((resolve) => setTimeout(resolve, 600));
+    await new Promise((resolve) => setTimeout(resolve, 900));
 
     expect(document.documentElement.classList.contains('boot-on')).toBeFalse();
     expect(document.documentElement.classList.contains('boot-done')).toBeTrue();

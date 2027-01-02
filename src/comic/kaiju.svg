@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900">
+<g stroke="#1b1035" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+ <!-- spines -->
+ <path fill="#ff4fa3" d="M196 420L96 372l72-14-62-76 90 20-34-88 96 52zM704 420l100-48-72-14 62-76-90 20 34-88-96 52z"/>
+ <!-- body -->
+ <path fill="#8a3dff" d="M170 900c-20-180 10-330 90-420h380c84 90 112 240 90 420z"/>
+ <path fill="#c6f432" d="M276 900c-14-120 0-240 60-320h230c60 80 74 200 60 320z"/>
+ <path fill="none" stroke-width="10" d="M300 690c90 26 210 26 300 0M284 774c110 30 222 30 334 0M280 856c110 30 230 30 342 0"/>
+ <path fill="url(#ht)" stroke="none" opacity=".5" d="M176 900c-16-130-4-240 40-330-4 120 14 230 50 330zM724 900c16-130 4-240-40-330 4 120-14 230-50 330z"/>
+ <!-- horns -->
+ <path fill="#fff3d6" d="M250 190C196 160 160 96 168 20c44 30 110 54 160 108z"/>
+ <path fill="#fff3d6" d="M650 190c54-30 90-94 82-170-44 30-110 54-160 108z"/>
+ <path fill="none" stroke-width="9" d="M190 92c18 2 34-6 44-18M214 138c22 0 42-12 54-28M710 92c-18 2-34-6-44-18M686 138c-22 0-42-12-54-28"/>
+ <!-- head -->
+ <path fill="#8a3dff" stroke-width="16" d="M180 330c-10-130 90-236 270-236s280 106 270 236c40 40 46 130 4 190-50 72-160 110-274 110S226 592 176 520c-42-60-36-150 4-190z"/>
+ <path fill="#a86bff" stroke="none" d="M250 190c40-44 100-72 180-78l-4 26c-62 8-112 28-150 66z"/>
+ <path fill="#ff4fa3" stroke-width="11" d="M396 108l22-58 32 44 32-44 22 58c-34-8-72-8-108 0z"/>
+ <path fill="#6a22d8" stroke="none" d="M176 430c-4 80 60 180 274 190 210-8 286-100 270-200 20 130-110 200-270 200S160 560 176 430z"/>
+ <circle cx="236" cy="404" r="14" fill="#c6f432" stroke-width="8"/><circle cx="206" cy="444" r="9" fill="#c6f432" stroke-width="7"/><circle cx="672" cy="400" r="12" fill="#c6f432" stroke-width="8"/><circle cx="696" cy="438" r="9" fill="#c6f432" stroke-width="7"/>
+ <!-- eyes -->
+ <ellipse cx="342" cy="268" rx="86" ry="82" fill="#fff"/>
+ <ellipse cx="560" cy="272" rx="70" ry="68" fill="#fff"/>
+ <path fill="#ffe600" stroke="none" d="M268 290c20 44 110 62 148 10-16 52-120 64-148-10z" opacity=".8"/>
+ <g class="kj-pupils"><circle cx="356" cy="282" r="30" fill="#ff2e43" stroke-width="9"/><circle cx="356" cy="282" r="13" fill="#1b1035" stroke="none"/><circle cx="346" cy="270" r="7" fill="#fff" stroke="none"/>
+ <circle cx="552" cy="284" r="25" fill="#ff2e43" stroke-width="9"/><circle cx="552" cy="284" r="11" fill="#1b1035" stroke="none"/><circle cx="544" cy="274" r="6" fill="#fff" stroke="none"/></g>
+ <path fill="#6a22d8" stroke-width="12" d="M238 226c40-40 120-50 196 22l-8-58c-60-56-150-50-194-4zM650 232c-30-36-94-44-160 16l6-56c56-50 126-44 160 0z"/>
+ <!-- nostrils -->
+ <path fill="none" stroke-width="12" d="M426 350c8-10 18-10 22 0M474 350c-4-10-14-10-22 0"/>
+ <!-- mouth -->
+ <path fill="#7a0f2b" stroke-width="15" d="M232 404c120 44 320 44 436-6 12 100-70 192-216 194-144 2-226-84-220-188z"/>
+ <path fill="#ff6f8a" stroke-width="10" d="M330 548c40-60 90-54 120-28 36-28 90-26 118 20-32 30-76 46-118 46-46 0-88-14-120-38z"/>
+ <path fill="#fff" stroke-width="10" d="M238 406l58 20 2 50c-26-8-50-34-60-70zM312 431l62 11-26 58zM392 445h60l-26 50zM470 445l60-6-22 56zM548 436l56-14-10 56zM618 418l46-18c-6 36-22 62-44 74z"/>
+ <path fill="#fff" stroke-width="10" d="M286 520l16-52 40 84c-22-8-42-18-56-32zM606 524l-16-56-38 84c22-6 40-16 54-28z"/>
+</g></svg>
