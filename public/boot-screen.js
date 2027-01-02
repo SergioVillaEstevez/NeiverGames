@@ -1,3 +1,4 @@
+// Runs the loading screen. The 3D world reports to it through window.NeiverBoot.
 (function () {
   var root = document.documentElement;
   var screen = document.getElementById('boot-screen');
@@ -5,87 +6,36 @@
     return;
   }
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var minMs = reduced ? 640 : 2000;
-  var maxMs = reduced ? 1500 : 4200;
-  var exitMs = reduced ? 80 : 400;
-  var tasks = { fonts: false, hero: false, page: false };
-  var finished = false;
-  var left = false;
+  var WORLD_BY = 3400; // no 3D picture by then: go in with the still image
+  var HARD_MAX = 5600; // nobody waits longer than this, whatever happens
+  var STILL_MIN = 700;
+  var STILL_MAX = 1800;
 
+  var gl = root.classList.contains('gl');
   var bar = document.getElementById('boot-bar');
   var meter = document.getElementById('boot-meter');
-  var status = document.getElementById('boot-status');
   var app = document.querySelector('app-root');
+  var live = false;
+  var left = false;
 
-  if (app) {
-    app.setAttribute('aria-hidden', 'true');
+  function after(ms, fn) {
+    window.setTimeout(fn, Math.max(0, ms - performance.now()));
   }
 
-  screen.hidden = false;
-  screen.focus({ preventScroll: true });
-
-  function completedCount() {
-    return Object.keys(tasks).filter(function (key) {
-      return tasks[key];
-    }).length;
-  }
-
-  function renderProgress() {
-    var total = Object.keys(tasks).length;
-    var done = completedCount();
-    var pct = Math.round((done / total) * 100);
+  function progress(value) {
     if (bar) {
-      bar.style.width = pct + '%';
+      bar.style.transform = 'scaleX(' + value + ')';
     }
     if (meter) {
-      meter.setAttribute('aria-valuenow', String(pct));
+      meter.setAttribute('aria-valuenow', String(Math.round(value * 100)));
     }
-    if (!status) {
-      return;
-    }
-    if (!tasks.fonts) {
-      status.textContent = 'Cargando tipografías';
-    } else if (!tasks.hero) {
-      status.textContent = 'Cargando marca';
-    } else if (!tasks.page) {
-      status.textContent = 'Preparando el estudio';
-    } else {
-      status.textContent = 'Estudio listo';
-    }
-  }
-
-  function assetsReady() {
-    return tasks.fonts && tasks.hero && tasks.page;
   }
 
   function scrollToHash() {
-    var hash = window.location.hash;
-    if (!hash) {
-      return;
-    }
-    var target = document.querySelector(hash);
+    var id = window.location.hash.slice(1);
+    var target = id && id !== 'inicio' && document.getElementById(id);
     if (target) {
-      target.scrollIntoView();
-    }
-  }
-
-  function unlock() {
-    root.classList.remove('boot-on');
-    root.classList.add('boot-done');
-    if (app) {
-      app.removeAttribute('aria-hidden');
-    }
-    screen.hidden = true;
-    screen.setAttribute('aria-hidden', 'true');
-    scrollToHash();
-    window.setTimeout(scrollToHash, 120);
-    var main = document.getElementById('contenido');
-    if (main) {
-      if (!main.hasAttribute('tabindex')) {
-        main.setAttribute('tabindex', '-1');
-      }
-      main.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: 'instant' });
     }
   }
 
@@ -94,80 +44,79 @@
       return;
     }
     left = true;
-    finished = true;
-    screen.classList.add('is-leaving');
-    window.setTimeout(unlock, exitMs);
-  }
-
-  function maybeLeave() {
-    if (finished) {
-      return;
+    boot.skipped = true;
+    if (!live) {
+      root.classList.add('still');
     }
-    var elapsed = performance.now();
-    if (elapsed + 32 >= maxMs || (assetsReady() && elapsed + 32 >= minMs)) {
-      leave();
-      return;
+    window.removeEventListener('keydown', skip);
+    root.classList.remove('boot-on');
+    root.classList.add('boot-done');
+    screen.hidden = true;
+    if (app) {
+      app.removeAttribute('inert');
     }
-    if (assetsReady()) {
-      window.setTimeout(maybeLeave, Math.max(16, minMs - elapsed));
+    scrollToHash();
+    window.setTimeout(scrollToHash, 120);
+    var main = document.getElementById('contenido');
+    if (main) {
+      main.setAttribute('tabindex', '-1');
+      main.focus({ preventScroll: true });
     }
-  }
-
-  function mark(task) {
-    if (tasks[task]) {
-      return;
-    }
-    tasks[task] = true;
-    renderProgress();
-    maybeLeave();
   }
 
   function skip(event) {
-    if (event.type === 'keydown' && (event.metaKey || event.ctrlKey || event.altKey)) {
+    if (event.type === 'keydown' && (event.metaKey || event.ctrlKey || event.altKey || event.key === 'Shift')) {
       return;
     }
-    leave();
+    boot.skipped = true;
+    if (live) {
+      // The world fast-forwards to its last frame and then calls leave().
+      window.setTimeout(leave, 600);
+    } else {
+      leave();
+    }
   }
 
+  var boot = (window.NeiverBoot = {
+    skipped: false,
+    progress: progress,
+    live: function () {
+      live = true;
+      progress(1);
+      root.classList.add('world-live');
+    },
+    leave: leave,
+    fail: function () {
+      live = false;
+      root.classList.remove('world-live');
+      root.classList.add('still');
+      leave();
+    },
+  });
+
+  if (app) {
+    app.setAttribute('inert', '');
+  }
+  screen.focus({ preventScroll: true });
   screen.addEventListener('click', skip);
   window.addEventListener('keydown', skip);
 
-  renderProgress();
-
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () {
-      mark('fonts');
-    }).catch(function () {
-      mark('fonts');
+  if (gl) {
+    progress(0.12);
+    after(WORLD_BY, function () {
+      if (!live) {
+        leave();
+      }
     });
+    after(HARD_MAX, leave);
   } else {
-    mark('fonts');
+    progress(0.4);
+    var still = new Image();
+    still.onload = still.onerror = function () {
+      progress(1);
+      after(STILL_MIN, leave);
+    };
+    still.src = window.matchMedia('(max-aspect-ratio: 4/5)').matches ? 'world/hero-portrait.webp' : 'world/hero.webp';
+    after(STILL_MAX, leave);
   }
-
-  var hero = new Image();
-  hero.onload = function () {
-    mark('hero');
-  };
-  hero.onerror = function () {
-    mark('hero');
-  };
-  hero.src = 'favicon.svg';
-
-  if (document.readyState === 'complete') {
-    mark('page');
-  } else {
-    window.addEventListener('load', function () {
-      mark('page');
-    });
-  }
-
-  window.setTimeout(maybeLeave, Math.max(0, minMs - performance.now()));
-  window.setTimeout(function () {
-    leave();
-  }, Math.max(0, maxMs - performance.now()));
-
-  window.NeiverBoot = {
-    tasks: tasks,
-    skip: leave,
-  };
 })();

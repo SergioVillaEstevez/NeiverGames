@@ -1,16 +1,15 @@
 describe('Boot screen', () => {
   function mountBoot(): void {
     document.documentElement.classList.add('boot-on');
-    document.documentElement.classList.remove('boot-done');
-    const existing = document.getElementById('boot-screen');
-    existing?.remove();
+    document.documentElement.classList.remove('boot-done', 'gl', 'still', 'world-live');
+    document.getElementById('boot-screen')?.remove();
 
     const screen = document.createElement('div');
     screen.id = 'boot-screen';
     screen.tabIndex = -1;
     screen.innerHTML = `
       <div id="boot-meter" role="progressbar" aria-valuenow="0"><span id="boot-bar"></span></div>
-      <p id="boot-status">Cargando tipografías</p>
+      <p id="boot-status">Cargando</p>
     `;
     document.body.appendChild(screen);
 
@@ -33,8 +32,9 @@ describe('Boot screen', () => {
 
   afterEach(() => {
     document.getElementById('boot-screen')?.remove();
-    document.documentElement.classList.remove('boot-on', 'boot-done');
+    document.documentElement.classList.remove('boot-on', 'boot-done', 'gl', 'still', 'world-live');
     document.querySelectorAll('script[src="/boot-screen.js"]').forEach((node) => node.remove());
+    delete (window as Window & { NeiverBoot?: unknown }).NeiverBoot;
   });
 
   it('goes away after skip', async () => {
@@ -46,7 +46,7 @@ describe('Boot screen', () => {
     expect(document.documentElement.classList.contains('boot-on')).toBeTrue();
 
     screen?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    await new Promise((resolve) => setTimeout(resolve, 600));
+    await new Promise((resolve) => setTimeout(resolve, 80));
 
     expect(document.documentElement.classList.contains('boot-on')).toBeFalse();
     expect(document.documentElement.classList.contains('boot-done')).toBeTrue();
